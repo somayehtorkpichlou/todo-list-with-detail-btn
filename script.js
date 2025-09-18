@@ -52,7 +52,19 @@ function createTask(taskText, isDone = false, createdAt = null, updatedAt = null
   deleteBtn.classList.add("delete-btn");
 
   // btn details
-  
+  const detailsBtn = document.createElement("button");
+  detailsBtn.textContent = "detaile";
+  detailsBtn.classList.add("details-btn");
+
+  const detailsDiv = document.createElement("div");
+  detailsDiv.classList.add("task-details");
+  detailsDiv.textContent = "here is a ststic text for details of the work";
+  detailsDiv.style.display = "none";
+
+  detailsBtn.addEventListener("click", () => {
+    detailsDiv.classList.toggle("active");
+    detailsDiv.style.display = detailsDiv.style.display === "none" ? "block" : "none";
+  });
 
 
   //  edit btn (only ui)
